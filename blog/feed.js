@@ -41,6 +41,7 @@ async function load() {
       widget.src = 'https://telegram.org/js/telegram-widget.js?22';
       widget.dataset.telegramPost = username + '/' + id;
       widget.dataset.width = '100%';
+      widget.dataset.dark = '1';
       post.append(widget);
       feed.append(post);
     }
