@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="preload" href="../assets/language.js" as="script">
+<script>try { if (localStorage.getItem('site-language') === 'ru') document.documentElement.classList.add('ru-pending'); } catch {}</script>
+<style>.ru-pending [data-ru]{visibility:hidden}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-ru="Блог — Löva">Blog — Löva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="bar">
+  <nav aria-label="Pages" data-ru-label="Разделы">
+    <i class="nav-selection" aria-hidden="true"></i>
+    <a href="../"><span data-ru="Главная">Home</span></a>
+    <a href="../card/"><span data-ru="Визитка">Card</span></a>
+    <a href="../about/"><span data-ru="Обо мне">About Me</span></a>
+    <a href="../resume/"><span data-ru="Резюме">Résumé</span></a>
+    <a href="../writing/"><span data-ru="Статьи">Articles</span></a>
+    <a href="../blog/" aria-current="page"><span data-ru="Блог">Blog</span></a>
+  </nav>
+  <div class="language" role="group" aria-label="Language" data-ru-label="Язык" hidden>
+    <button type="button" lang="en" data-language="en" aria-pressed="true">EN</button>
+    <button type="button" lang="ru" data-language="ru" aria-pressed="false">RU</button>
+  </div>
+</header>
+<main class="page">
+  <h1 data-ru="Блог">Blog</h1>
+  <p><a id="channel"></a></p>
+  <div id="feed"></div>
+  <p id="blog-error" hidden data-ru="Не удалось загрузить ленту.">Could not load the feed.</p>
+  <button id="more" hidden data-ru="Загрузить ещё">Load more</button>
+</main>
+<script type="module" src="./feed.js"></script>
+<script src="../assets/language.js"></script>
+</body>
+</html>
