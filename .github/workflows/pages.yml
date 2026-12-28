@@ -1,0 +1,43 @@
+name: Publish site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: github-pages
+jobs:
+  refresh:
+    environment: github-pages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - name: Convert LaTeX articles to HTML
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc
+          bash .github/scripts/articles.sh
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Check published articles
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          site = Path('_site')
+          catalog = json.loads((site / 'writing/discovered.json').read_text())
+          for source in Path('articles').rglob('*.tex'):
+              article = source.with_suffix('.html')
+              if str(article) not in catalog or not (site / article).is_file():
+                  raise SystemExit(f'Missing article: {article}')
+          PY
+      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/deploy-pages@v4
