@@ -98,7 +98,7 @@ html[lang="ru"] .language::before{transform:translateX(100%)}
 
 @media (prefers-color-scheme:light){html:not(.is-home) .bar nav{background:linear-gradient(145deg,#ffffffb0,#edf3ff55);border-color:#b7c0cc77}html:not(.is-home) .bar nav a{color:#20242b;mix-blend-mode:normal}}
 
-.bar nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:min(39rem,calc(100% - 6rem))}
+.bar nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:min(39rem,calc(100% - 6rem))}
 .bar nav a{text-align:center;padding-inline:2px}
 @media(max-width:560px){.bar nav{width:100%}.bar{align-items:flex-start}.language{margin-left:auto}}
 
@@ -107,3 +107,38 @@ ol.tl li.ripple::after{content:"";position:absolute;left:-34px;top:.62em;width:1
 ol.tl li:first-child::before{transform:scale(1.6)}
 @keyframes milestone-wave{from{transform:scale(1);opacity:.8}to{transform:scale(3.2);opacity:0}}
 @media(prefers-reduced-motion:reduce){ol.tl li.ripple::after{display:none}}
+
+#articles li { display: block; overflow-wrap: anywhere; }
+#articles summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+#articles summary::-webkit-details-marker { display: none; }
+#articles summary::after {
+  content: '';
+  flex: none;
+  width: .45rem;
+  height: .45rem;
+  margin-right: .4rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform .2s ease;
+}
+#articles details[open] > summary::after { transform: rotate(45deg); }
+#articles ul { margin: 1rem 0 0 .25rem; padding: 0 0 0 1.15rem; border-left: 1px solid var(--line); }
+#articles ul li { border: 0; padding: .45rem 0; }
+#articles ul a { display: block; text-decoration: none; }
+#articles ul a:hover { color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) {
+  #articles details[open] > ul { animation: reveal-articles .22s ease-out; }
+}
+@keyframes reveal-articles {
+  from { opacity: 0; transform: translateY(-6px); }
+}

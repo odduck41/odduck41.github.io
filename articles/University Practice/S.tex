@@ -1,0 +1,174 @@
+\documentclass[a4paper]{article}
+
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots} 
+\pgfplotsset{compat=1.18}
+\pagestyle{empty}
+\usepackage{amsmath,booktabs,multirow}
+\usepackage{iftex}
+\ifPDFTeX
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\else
+\usepackage{fontspec}
+\setmainfont{XITS-Regular.otf}[BoldFont=XITS-Bold.otf,ItalicFont=XITS-Italic.otf,BoldItalicFont=XITS-BoldItalic.otf]
+\fi
+\usepackage[english, russian]{babel}
+\usepackage[top=1.5cm, left=1.8cm, right=1.8cm, bottom=1.5cm]{geometry}
+
+\usepackage{enumitem}
+\setlist[itemize]{nosep,topsep=3pt}
+\title{{Задача S: Сложение электрических колебаний}}
+\author{Лев Дымченко}
+\date{Декабрь 2026}
+
+\newenvironment{labtable}[2]{%
+    \par\medskip\noindent
+    \begin{minipage}{\linewidth}
+    \small
+    \refstepcounter{table}%
+    \textbf{Таблица \thetable.}~#1\par\smallskip
+    \setlength{\tabcolsep}{3pt}%
+    \renewcommand{\arraystretch}{1.18}%
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#2@{}}
+    \toprule
+}{%
+    \bottomrule
+    \end{tabular*}
+    \end{minipage}\par\medskip
+}
+
+\definecolor{resBlue}{HTML}{1562AE}
+\definecolor{resOrange}{HTML}{C44C0A}
+
+% Частоты по x и y в единицах общей основной частоты.
+\newcommand{\figura}[5]{%
+    \begin{minipage}{0.245\linewidth}
+    \centering
+    $\gamma=#2:#1$\par
+    \begin{tikzpicture}[scale=1.03]
+        \draw[step=.5,black!12] (-1,-1) grid (1,1);
+        \draw[black!40] (-1.12,0)--(1.12,0) (0,-1.12)--(0,1.12);
+        \draw[resBlue,line width=.9pt] plot[domain=0:360,samples=241,variable=\t]
+            ({cos(#1*\t)},{cos(#2*\t+#3)});
+        \draw[resOrange,densely dashed] (.28,-1.08)--(.28,1.08)
+            (-1.08,.16)--(1.08,.16);
+    \end{tikzpicture}\par
+    $n_x=#4,\quad n_y=#5$
+    \end{minipage}}
+
+\begin{document}
+\maketitle
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\section{Цель работы}
+    Хотим определить частоту электрических колебаний двумя способами.
+    Для этого нам необходимо
+    \begin{itemize}
+        \item научиться измерять период и амплитуду сигнала с помощью осциллографа;
+        \item сложить два колебания близких частот и измерить период биений;
+        \item получить фигуры Лиссажу и по ним определить отношение частот.
+    \end{itemize}
+
+\section{Практика}
+\begin{enumerate}
+    \item \textbf{Измерение частоты переменного тока методом биений}
+
+    Измерим периоды двух сигналов с близкими частотами $f_1$ и $f_2$, затем включим режим сложения.
+
+    \begin{labtable}{Измерения на осциллографе}{lrrr}
+    Сигнал & Заданная частота, Гц & Размах, В & Период, мкс\\
+    \midrule
+    Первый сигнал & 6300 & 5,40 & 160\\
+    Второй сигнал & 6000 & 5,40 & 168\\
+    Сумма сигналов (быстрые колебания) & --- & 10,9 (макс.) & 160\\
+    Биения & --- & --- & 3320 и 3330\\
+    \end{labtable}
+
+    \textbf{Амплитуды.} Амплитуды обоих сигналов и максимальную амплитуду их суммы найдём по половине размаха.
+    \[
+        U_{01}=U_{02}=\frac{5{,}40}{2}=2{,}70\ \text{В},\qquad
+        (2U_0)_{\text{изм}}=\frac{10{,}9}{2}=5{,}45\ \text{В}.
+    \]
+    Измеренная амплитуда в максимуме биений отличается от $U_{01}+U_{02}=5{,}40$ В на $0{,}93\%$.
+
+    \medskip
+    \textbf{Биения.} Период биений $T_{\text{Б}}$ --- время между соседними максимумами огибающей. При отсчётах 3320 и 3330 мкс осциллограф показал 301 и 300 Гц соответственно. Усредним два значения периода, а погрешность оценим по половине их разности.
+    \[
+        T_{\text{Б}}=\frac{3320+3330}{2}\cdot10^{-6}\ \text{с}
+        =3{,}325\cdot10^{-3}\ \text{с},\qquad \Delta T_{\text{Б}}=5\cdot10^{-6}\ \text{с}.
+    \]
+    Частота биений $\nu_{\text{Б}}$ --- число биений в секунду. Она равна модулю разности частот двух сигналов: $\nu_{\text{Б}}=|f_1-f_2|$.
+    \[
+        \nu_{\text{Б}}=\frac{1}{T_{\text{Б}}}=(300{,}8\pm0{,}5)\ \text{с}^{-1},\qquad
+        \omega_{\text{Б}}=\frac{2\pi}{T_{\text{Б}}}=(1890\pm3)\ \text{рад/с}.
+    \]
+    Погрешности частоты и угловой частоты оценим по формулам $\Delta\nu_{\text{Б}}\approx\Delta T_{\text{Б}}/T_{\text{Б}}^2$ и $\Delta\omega_{\text{Б}}=2\pi\Delta\nu_{\text{Б}}$. Так как $f_1>f_2$, при известной $f_2=6000$ Гц получаем
+    \[
+        \boxed{f_1=f_2+\nu_{\text{Б}}=(6300{,}8\pm0{,}5)\ \text{Гц}.}
+    \]
+
+    \textbf{Быстрые колебания.} На графике это колебания синей кривой внутри оранжевой огибающей. Их период $T$ измерим между соседними пиками синей кривой.
+    \[
+        T=160\ \text{мкс}=1{,}60\cdot10^{-4}\ \text{с},\qquad
+        f=\frac{1}{T}=6250\ \text{с}^{-1},\qquad
+        \omega=\frac{2\pi}{T}\approx39\,270\ \text{рад/с}.
+    \]
+    Теоретически частота быстрых колебаний равна среднему двух исходных частот: $(f_1+f_2)/2=6150$ Гц. Расхождение с измерением составляет $1{,}63\%$.
+
+    \medskip
+    \textbf{Уравнение и график биений.} При нулевых начальных фазах суммарное напряжение имеет вид ($t$ в секундах)
+    \[
+        U(t)\approx(2U_0)_{\text{изм}}\cos(\pi\nu_{\text{Б}}t)\cos(2\pi f t)
+        =5{,}45\cos(300{,}8\pi t)\cos(12500\pi t)\ \text{В}.
+    \]
+    Огибающие $\pm A(t)$ задаются амплитудой
+    \[
+        A(t)=(2U_0)_{\text{изм}}|\cos(\pi\nu_{\text{Б}}t)|.
+    \]
+    \begin{center}
+    \begin{tikzpicture}
+    \begin{axis}[width=.90\linewidth,height=4.5cm,xmin=0,xmax=7,ymin=-6,ymax=6,
+        xlabel={$t$, мс},ylabel={$U$, В},grid=major,grid style={black!12},
+        tick label style={font=\footnotesize},axis lines=left,
+        legend style={at={(.5,1.02)},anchor=south,draw=none,font=\small,legend columns=2}]
+        \addplot[resBlue,domain=0:7,samples=1450] {5.45*cos(54.144*x)*cos(2250*x)};
+        \addlegendentry{$U(t)$}
+        \addplot[resOrange,thick,domain=0:7,samples=240] {5.45*abs(cos(54.144*x))};
+        \addlegendentry{$\pm A(t)$}
+        \addplot[resOrange,thick,domain=0:7,samples=240] {-5.45*abs(cos(54.144*x))};
+    \end{axis}
+    \end{tikzpicture}
+    \end{center}
+    % \newpage
+    \item \textbf{Измерение частоты с помощью фигур Лиссажу}
+
+    В режиме $XY$ зафиксируем $f_1=6000$ Гц. Для каждого заданного отношения частот $\gamma$ вычислим $f_2=\gamma f_1$.
+
+    По фигуре восстановим частоту $f_1'=f_2n_x/n_y$, где $n_x$ и $n_y$ --- числа пересечений с вертикальной и горизонтальной прямыми соответственно.
+
+    \begin{labtable}{Определение частоты первого сигнала}{ccccccc}
+    № & $\gamma=f_2/f_1$ & $f_1$, Гц & $f_2$, Гц & $f_1'$, Гц & $\langle f_1'\rangle-f_{1i}'$, Гц & $(\langle f_1'\rangle-f_{1i}')^2$, Гц$^2$\\
+    \midrule
+    1 & $1:1$ & 6000 & 6000 & 6000 & 0 & 0\\
+    2 & $1:2$ & 6000 & 3000 & 6000 & 0 & 0\\
+    3 & $2:1$ & 6000 & 12000 & 6000 & 0 & 0\\
+    4 & $2:3$ & 6000 & 4000 & 6000 & 0 & 0\\
+    5 & $3:2$ & 6000 & 9000 & 6000 & 0 & 0\\
+    6 & $3:4$ & 6000 & 4500 & 6000 & 0 & 0\\
+    7 & $4:3$ & 6000 & 8000 & 6000 & 0 & 0\\
+    \end{labtable}
+
+    \begin{labtable}{Фигуры Лиссажу и число пересечений с вертикалью и горизонталью}{@{}c@{}}
+    \makebox[\linewidth][c]{\figura{1}{1}{90}{2}{2}\hfill\figura{2}{1}{45}{4}{2}\hfill\figura{1}{2}{12}{2}{4}\hfill\figura{3}{2}{0}{3}{2}}\\
+    \midrule
+    \makebox[\linewidth][c]{\hspace*{\fill}\figura{2}{3}{45}{4}{6}\hfill\figura{4}{3}{22.5}{8}{6}\hfill\figura{3}{4}{0}{3}{4}\hspace*{\fill}}\\
+    \end{labtable}
+
+    На графиках фазы подобраны по форме кривых. Пересечения пересчитаны по пунктирным прямым. Например, для вертикальной восьмёрки ($1:2$) вертикаль пересекает обе петли по два раза, а горизонталь --- только одну. В записи для $1:2$ и $2:1$ стояла одна и та же пара $(2,4)$, хотя при перестановке частот меняется направление, в котором точка колеблется вдвое быстрее.
+\end{enumerate}
+\section{Вывод}
+    По периоду биений получили $f_1=6300{,}8$ Гц, что отличается от выставленных $6300$ Гц на $0{,}013\%$. При прямом измерении периода того же сигнала получили $6250$ Гц. В нашем опыте измерить длинный период биений оказалось точнее. По семи фигурам Лиссажу восстановили частоту $6000$ Гц. Она совпадает с частотой второго сигнала из первого опыта.
+\end{document}

@@ -166,4 +166,10 @@ document.documentElement.classList.remove('ru-pending');
   });
   const observer = new ResizeObserver(position);
   links.forEach(link => observer.observe(link));
+
+  // Start the feed while another section is open. The blog shares this module and request.
+  const blog = links.find(link => link.pathname.endsWith('/blog/'));
+  if (blog && blog !== current && location.protocol !== 'file:') {
+    import(new URL('feed.js', blog.href)).then(module => module.preload()).catch(() => {});
+  }
 })();

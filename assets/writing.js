@@ -11,7 +11,29 @@ async function loadArticle(path) {
   link.href = url.href;
   const row = document.createElement('li');
   row.append(link);
-  return row;
+  return { row, folders: path.split('/').slice(1, -1) };
+}
+
+const groups = new Map();
+function articleList(folders) {
+  let parent = list;
+  let path = '';
+  for (const name of folders) {
+    path += '/' + name;
+    if (!groups.has(path)) {
+      const row = document.createElement('li');
+      const details = document.createElement('details');
+      const summary = document.createElement('summary');
+      summary.textContent = name.replace(/[-_]+/g, ' ').replace(/(^|\s)\p{Ll}/gu, letter => letter.toUpperCase());
+      const children = document.createElement('ul');
+      details.append(summary, children);
+      row.append(details);
+      parent.append(row);
+      groups.set(path, children);
+    }
+    parent = groups.get(path);
+  }
+  return parent;
 }
 try {
   // GitHub Pages builds the catalog. Plain static servers use the JSON manifest.
@@ -21,8 +43,10 @@ try {
   const files = await response.json();
   const articles = await Promise.allSettled(files.map(loadArticle));
   for (const article of articles) {
-    if (article.status === 'fulfilled') list.append(article.value);
-    else error.hidden = false;
+    if (article.status === 'fulfilled') {
+      const { row, folders } = article.value;
+      articleList(folders).append(row);
+    } else error.hidden = false;
   }
 } catch {
   error.hidden = false;
