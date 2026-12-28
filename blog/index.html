@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="is-blog">
 <head>
 <link rel="preload" href="../assets/language.js" as="script">
 <script>try { if (localStorage.getItem('site-language') === 'ru') document.documentElement.classList.add('ru-pending'); } catch {}</script>
@@ -28,14 +28,29 @@
     <button type="button" lang="ru" data-language="ru" aria-pressed="false">RU</button>
   </div>
 </header>
-<main class="page">
-  <h1 data-ru="Блог">Blog</h1>
-  <p><a id="channel"></a></p>
+<main class="page blog">
+  <link rel="stylesheet" href="/blog/blog.css">
+  <header class="blog-profile">
+    <a id="stories" target="_blank" rel="noopener"><img width="80" height="80" alt=""></a>
+    <div>
+      <h1 id="channel" dir="auto"></h1>
+      <a id="handle" target="_blank" rel="noopener"></a>
+    </div>
+  </header>
   <div id="feed"></div>
-  <p id="blog-error" hidden data-ru="Не удалось загрузить ленту.">Could not load the feed.</p>
-  <button id="more" hidden data-ru="Загрузить ещё">Load more</button>
+  <div id="feed-end" role="status">
+    <span id="loading" data-ru="Загрузка…">Loading…</span>
+    <span id="empty" hidden data-ru="В канале пока нет публикаций.">No posts yet.</span>
+    <div id="blog-error" hidden>
+      <span data-ru="Не удалось загрузить ленту.">Could not load the feed.</span>
+      <button type="button" data-ru="Повторить">Try again</button>
+    </div>
+  </div>
+  <dialog id="media-viewer" aria-label="Media" data-ru-label="Медиа">
+    <button type="button" aria-label="Close" data-ru-label="Закрыть">×</button>
+  </dialog>
 </main>
-<script type="module" src="./feed.js"></script>
+<script type="module" src="./index.js"></script>
 <script src="../assets/language.js"></script>
 </body>
 </html>

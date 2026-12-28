@@ -1,0 +1,117 @@
+@property --blog-round-angle {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0turn;
+}
+
+.blog-round {
+  position: relative;
+  width: min(100%, 18rem);
+  aspect-ratio: 1;
+  isolation: isolate;
+  border-radius: 50%;
+  background: #111;
+  color: #fff;
+}
+
+.blog-round video {
+  position: absolute;
+  inset: 7px;
+  width: calc(100% - 14px);
+  height: calc(100% - 14px);
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.blog-round-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.blog-round-ring::before,
+.blog-round-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.blog-round-ring::before {
+  background: conic-gradient(#fff var(--blog-round-angle), #ffffff45 0);
+  mask-image: radial-gradient(closest-side, transparent calc(100% - 4px), black calc(100% - 3px));
+}
+
+.blog-round-ring::after {
+  background: radial-gradient(circle at 50% 6px, white 5px, transparent 6px);
+  inset: -4px;
+  transform: rotate(var(--blog-round-angle));
+  filter: drop-shadow(0 1px 2px #0007);
+}
+
+.blog-round-ring:active { cursor: grabbing; }
+.blog-round button {
+  position: absolute;
+  inset: 1.6rem;
+  width: calc(100% - 3.2rem);
+  height: calc(100% - 3.2rem);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.blog-round button::before,
+.blog-round button::after {
+  content: "";
+  grid-area: 1 / 1;
+}
+
+.blog-round button::before {
+  background: #0008;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+}
+
+.blog-round button::after {
+  width: 1rem;
+  height: 1.2rem;
+  background: white;
+  clip-path: polygon(8% 0, 100% 50%, 8% 100%);
+  transform: translateX(2px);
+}
+
+.blog-round.playing button::after {
+  clip-path: none;
+  transform: none;
+  background: linear-gradient(to right, white 32%, transparent 32% 68%, white 68%);
+}
+
+.blog-round.playing button:not(:focus-visible) { opacity: 0; }
+@media (hover: hover) {
+  .blog-round.playing button:hover:not(:focus-visible) { opacity: 1; }
+}
+
+.blog-round-time {
+  position: absolute;
+  left: 50%;
+  bottom: 11%;
+  transform: translateX(-50%);
+  padding: 2px 10px;
+  border-radius: 1rem;
+  background: #000a;
+  font-size: .8125rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.blog-round-time:empty { display: none; }
