@@ -6,20 +6,18 @@
 <style>.ru-pending [data-ru]{visibility:hidden}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title data-ru="Обо мне — Löva">About Me — Löva</title>
+<title data-ru="Резюме — Löva">Résumé — Löva</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=6">
+<link rel="stylesheet" href="../assets/site.css?v=7">
 </head>
 <body>
 <header class="bar">
   <nav aria-label="Pages" data-ru-label="Разделы">
     <i class="nav-selection" aria-hidden="true"></i>
     <a href="../"><span data-ru="Главная">Home</span></a>
-    <a href="../card/"><span data-ru="Визитка">Card</span></a>
-    <a href="../about/" aria-current="page"><span data-ru="Обо мне">About Me</span></a>
-    <a href="../resume/"><span data-ru="Резюме">Résumé</span></a>
+    <a href="../about/" aria-current="page"><span data-ru="Резюме">Résumé</span></a>
     <a href="../writing/"><span data-ru="Статьи">Articles</span></a>
     <a href="../blog/"><span data-ru="Блог">Blog</span></a>
   </nav>
@@ -29,23 +27,105 @@
   </div>
 </header>
 <main class="page">
+
+    <div class="stage">
+      <button class="card-toggle" type="button" aria-label="Show contact details" data-ru-label="Показать контакты" aria-pressed="false" aria-controls="cardEl"></button>
+      <div class="card" id="cardEl">
+        <div class="face front">
+          <div>
+            <p class="name">Löva</p>
+            <p class="roles"><span data-ru="Математик. Астрофизик. Программист.">Mathematician. Astrophysicist. Programmer.</span><br><span data-ru="Факультет космических исследований МГУ">MSU Faculty of Space Research</span></p>
+          </div>
+          <svg class="black-hole" viewBox="0 0 340 190" aria-hidden="true">
+            <g transform="rotate(-12 170 100)" fill="none" stroke="currentColor" stroke-linecap="round">
+              <path d="M12 100 Q59 88 104 88 C129 88 112 42 170 42 S211 88 236 88 Q281 88 328 100" opacity=".32"/>
+              <circle cx="170" cy="100" r="46" stroke-width="1.25" opacity=".65"/>
+              <path d="M12 100 Q60 92 106 93 C132 94 118 49 170 49 S208 94 234 93 Q280 92 328 100 Q170 128 12 100Z" stroke-width="1.5"/>
+              <path d="M12 100 Q170 111 328 100" opacity=".55"/>
+              <path d="M32 105 Q90 118 115 119 C134 120 135 151 170 151 S206 120 225 119 Q250 118 308 105" opacity=".32"/>
+            </g>
+          </svg>
+          <span class="card-hint" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 8a9 9 0 0 0-16 0M4 3v5h5M4 16a9 9 0 0 0 16 0m0 5v-5h-5"/>
+            </svg>
+            <span class="hover-hint" data-ru="Наведи курсор">Hover me</span>
+            <span class="tap-hint" data-ru="Коснись">Tap me</span>
+          </span>
+        </div>
+        <div class="face back" inert>
+          <p class="name" style="font-size:1.5rem" data-ru="Контакты">Say hello</p>
+          <ul>
+            <li><span class="contact-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-ru="Почта">Email</span></span><a href="mailto:gd.cats.creators@gmail.com">gd.cats.creators@gmail.com</a></li>
+            <li><span class="contact-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 3 2 11l7 3 3 7 10-18Z"/><path d="m9 14 6-5"/></svg><span>Telegram</span></span><a href="https://t.me/odduck41">@odduck41</a></li>
+            <li><span class="contact-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.1 1-4.1-2-5.8-2.5M15 22v-3.1a2.7 2.7 0 0 0-.8-2.1c2.6-.3 5.3-1.3 5.3-5.8a4.5 4.5 0 0 0-1.2-3.1 4.1 4.1 0 0 0-.1-3.1s-1-.3-3.2 1.2a10.5 10.5 0 0 0-6 0C6.8 4.5 5.8 4.8 5.8 4.8a4.1 4.1 0 0 0-.1 3.1A4.5 4.5 0 0 0 4.5 11c0 4.5 2.7 5.5 5.3 5.8a2.7 2.7 0 0 0-.8 2.1V22"/></svg><span>GitHub</span></span><a href="https://github.com/odduck41">github.com/odduck41</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div id="resume">
+      <a class="download-resume" lang="en" download href="/resume/lova-en.pdf">Download résumé ↓</a>
+      <a class="download-resume" lang="ru" download href="/resume/lova-ru.pdf">Скачать резюме ↓</a>
+    </div>
     <div class="grid">
       <ol class="tl">
-        <li><h1 data-ru="Обо мне">About Me</h1>
+        <li><h1 data-ru="Резюме">Résumé</h1>
           <p class="sub" data-ru="Мой путь от первых проектов до сегодняшнего дня.">The path so far, oldest first.</p></li>
         <li><p class="when" data-ru="6-й класс">Grade 6</p><h3 data-ru="Начал писать на Python">Started Python</h3><p data-ru="Писал ботов для Telegram и впервые заинтересовался машинным обучением.">Telegram bots, and the first spark of interest in machine learning.</p></li>
         <li><p class="when" data-ru="8–9-й классы">Grades 8–9</p><h3 data-ru="Перешёл на C++">Switched to C++</h3><p data-ru="Выбрал язык, на котором лучше видно, что происходит внутри компьютера.">Moved to a language where I can see what the machine is actually doing.</p></li>
-        <li><p class="when" data-ru="10–11-й классы">Grades 10–11</p><h3 data-ru="Физтех-лицей им. Капицы, профиль «Информатика»">Kapitsa Phystech Lyceum, informatics track</h3><p data-ru="Дважды стал призёром регионального этапа олимпиады по информатике. В 11-м классе выиграл перечневую олимпиаду, что дало льготу при поступлении.">Twice a prizewinner of the regional informatics olympiad. In 11th grade, I won one Olympiad, which gave me an admission advantage.</p></li>
-        <li><p class="when">2025</p><h3 data-ru="Факультет космических исследований МГУ">Faculty of Space Research, Moscow State University</h3><p data-ru="Поступил в МГУ чтобы изучать фундаментальную математику и её прикладные аспекты для физики и астрономии.">Entered Moscow State University to study fundamental mathematics and its applied aspects for physics and astronomy.<p></li>
-        <li><p class="when" data-ru="Сейчас, 2-й курс">Now, 2nd year</p><h3 data-ru="Продолжаю обучение">I continue my studies</h3><p data-ru="Продолжаю обучение на ФКИ МГУ. Так же учусь в DLS — Deep Learning School — курсы физтеха по глубокому обучению. Планирую поступать в ШАД. Иногда слушаю лекции Независимого Московского Университета. Занимаюсь своими проектами и учу математику.">I am continuing my studies at the MSU FSR. I also study at the DLS — Deep Learning School — MIPT courses on deep learning. I plan to enroll in the Yandex School of Data Analysis. Sometimes I listen to lectures from the Independent Moscow University. I'm doing my own projects and learning math.</p>
+        <li><p class="when" data-ru="10–11-й классы">Grades 10–11</p>
+          <h3 class="institution">
+            <img src="/about/kapitsa.png" width="36" height="36" alt="">
+            <span data-ru="Физтех-лицей им. Капицы, профиль «Информатика»">Kapitsa Phystech Lyceum, informatics track</span>
+          </h3>
+          <p data-ru="Дважды стал призёром регионального этапа олимпиады по информатике. В 11-м классе выиграл перечневую олимпиаду, что дало льготу при поступлении.">Twice a prizewinner of the regional informatics olympiad. In 11th grade, I won one Olympiad, which gave me an admission advantage.</p>
+        </li>
+        <li>
+          <p class="when">2024–2025</p>
+          <h3>STALLIN</h3>
+          <p data-ru="Работал над бэкендом специализированного инженерного калькулятора в компании STALLIN.">Worked on the backend of a specialized engineering calculator at STALLIN.</p>
+        </li>
+        <li>
+          <p class="when"><span data-ru="Осень 2024">Fall 2024</span></p>
+          <h3>Raribrick</h3>
+          <p data-ru="Разрабатывал Telegram-бота для Raribrick.">Developed a Telegram bot for Raribrick.</p>
+        </li>
+        <li>
+          <p class="when">2025</p>
+          <h3 class="institution">
+            <img src="/about/fsr.png" width="36" height="36" alt="">
+            <span data-ru="Факультет космических исследований МГУ">Faculty of Space Research, Moscow State University</span>
+          </h3>
+          <p data-ru="Поступил в МГУ, чтобы изучать фундаментальную математику и её прикладные аспекты для физики и астрономии.">Entered Moscow State University to study fundamental mathematics and its applied aspects for physics and astronomy.</p>
+        </li>
+        <li>
+          <p class="when" data-ru="Сейчас, 2-й курс">Now, 2nd year</p>
+          <h3 data-ru="Продолжаю обучение">I continue my studies</h3>
+          <p><span data-ru="Продолжаю обучение на">I am continuing my studies at the</span> <span class="faculty-name" data-ru="ФКИ МГУ">MSU FSR</span>.
+            <!-- <span data-ru="Также учусь в DLS — Deep Learning School — на курсах Физтеха по глубокому обучению.">I also study at the DLS — Deep Learning School — MIPT courses on deep learning.</span> -->
+            <span data-ru="Планирую поступать в ШАД. Иногда слушаю лекции Независимого Московского Университета. Занимаюсь своими проектами и учу математику.">I plan to enroll in the Yandex School of Data Analysis. Sometimes I listen to lectures from the Independent Moscow University. I'm doing my own projects and learning math.</span>
+          </p>
+        </li>
       </ol>
       <div class="side">
-        <h3 data-ru="Языки программирования">Languages</h3><p>C++, Python</p>
+        <h3 data-ru="Языки и технологии">Languages and tools</h3>
+        <p><strong>Python</strong><br>aiogram, NumPy, SciPy, pandas<br>
+          <strong>C++</strong><br>Qt, SFML, nlohmann/json</p>
+        <h3 data-ru="Инструменты">Tools</h3>
+        <p>Git, CMake, <a href="https://github.com/lucasg/Dependencies">Dependencies</a><br><span data-ru="Собирал релизные версии приложений и проверял зависимости от DLL.">Built application releases and checked DLL dependencies.</span></p>
+        <h3 data-ru="Проекты">Projects</h3>
+        <p><a href="https://github.com/odduck41/TuringMachineEmulator"><strong>Turing Machine Emulator</strong></a><br>
+          <span data-ru="Пошаговый эмулятор машины Тьюринга с визуализацией ленты на C++ и Qt 6.">A C++ and Qt 6 emulator that shows the tape as the machine runs step by step.</span></p>
+        <p><a href="https://github.com/odduck41/RedBlackTree"><strong>RedBlackTree</strong></a><br>
+          <span data-ru="Красно-чёрное дерево на C. Тесты GoogleTest проверяют свойства дерева после вставок и удалений. Запуск через GitHub Actions.">A red-black tree in C. GoogleTest checks tree invariants after insertions and deletions. Tests run via GitHub Actions.</span></p>
+        <p><a href="https://github.com/odduck41/Mandelbrot-set"><strong data-ru="Множество Мандельброта">Mandelbrot Set</strong></a><br>
+          <span data-ru="Визуализатор на C++ и SFML. Разделил изображение на полосы и распараллелил расчёт пикселей с помощью std::thread.">Built a C++ and SFML visualizer that computes horizontal strips of the image in parallel using std::thread.</span></p>
         <h3 data-ru="Интересы">Interests</h3><p data-ru="Спортивное программирование (ICPC, Codeforces), низкоуровневые системы, машинное обучение и анализ данных, вещественный анализ, небесная механика.">Competitive programming (ICPC, Codeforces), low-level systems, machine learning and data science, real analysis, celestial mechanics.</p>
         <h3 data-ru="Планы">Next</h3><p data-ru="Исследовательские стажировки, затем аспирантура на стыке математики, астрономии и программирования.">Research internships, then a PhD where math, astronomy and code meet.</p>
       </div>
     </div>
 </main>
+<script src="../assets/card.js"></script>
 <script src="../assets/timeline.js"></script>
 <script src="../assets/language.js"></script>
 </body>
